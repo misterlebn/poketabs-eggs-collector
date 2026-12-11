@@ -301,7 +301,7 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
    POKETABS EGGS COLLECTOR  (V00.01.00)
    Réglages rapides : objet T ci-dessous (durées en secondes, chances en 0..1)
    ===================================================================== */
-const VERSION='V01.06.04';
+const VERSION='V01.06.05';
 const T={
   breed:45,        // durée de base d'une ponte (s)
   hatch:75,        // durée de base d'éclosion (s), modulée par l'espèce (stats totales et rareté)
@@ -2434,7 +2434,7 @@ const HOME={on:false,want:false};
 function homeShow(){HOME.on=true;let h=$('home');if(!h){h=document.createElement('div');h.id='home';document.body.appendChild(h)}h.hidden=false;homeRender()}
 const GAMES=[['🥚','PokeTabs Eggs Collector','https://misterlebn.github.io/poketabs-eggs-collector/','poketabs'],['🧬','Everything is Métamorph','https://misterlebn.github.io/everything-is-metamorph/','metamorph'],['🏭','Pokéball Clickers','https://misterlebn.github.io/pokeball-clickers/','pokeball']];
 /* pages itch.io : coller l'adresse de chaque page quand elle est en ligne (avis, j'aime, abonnement) */
-const ITCH={poketabs:'https://le-bn.itch.io/pokmon-tabsmon-eggs',metamorph:'https://le-bn.itch.io/everything-is-metamorph'};
+const ITCH={poketabs:'https://le-bn.itch.io/pokmon-tabsmon-eggs',metamorph:'https://le-bn.itch.io/everything-is-metamorph',pokeball:'https://le-bn.itch.io/pokball-clickers'};
 const GH_URL='https://github.com/misterlebn',DISCORD_URL='https://discord.gg/V9TYeA4MC';
 const isApp=()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true}catch(e){return false}};
 const linkA=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
@@ -2601,6 +2601,7 @@ setTimeout(()=>infoScan(document.body),0);
    MESSAGES : courrier (nouveautés + avis), chat monde, messages privés (Firestore : chat, dm, feedback)
    ===================================================================== */
 const PATCH=[
+ ['V01.06.05','🏭 Lien itch.io de Pokéball Clickers dans le menu Jeux.'],
  ['V01.06.04','🎮 Bouton Jeux en haut : nos autres jeux Pokémon, Discord, GitHub et itch.io.'],
  ['V01.06.03','🎮 Lien vers Pokéball Clickers, notre jeu d\'usine de Poké Balls (accueil et Réglages).'],
  ['V01.06','🏷️ Rareté des Pokémon et des œufs dans la fiche et le Pokédex. 🗑️ Relâcher ou vendre une sélection : la liste complète défile et on peut retirer un Pokémon ou un œuf d\'un clic. 🔄 Messages et onglet En ligne actualisés automatiquement. Stari et Staross marchent à nouveau sur terre.'],
