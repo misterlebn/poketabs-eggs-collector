@@ -15,6 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
 <style>
 @media (display-mode:standalone),(display-mode:fullscreen){header{padding-top:max(10px,env(safe-area-inset-top))}body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}}
+.btnlink{display:inline-block;background:#ffd23a;border:2px solid var(--ink);border-radius:8px;padding:4px 10px;color:var(--ink);text-decoration:none;font-weight:800;box-shadow:0 2px 0 var(--ink);white-space:nowrap}
 .glinks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.glinks a{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:3px 9px;color:var(--ink);text-decoration:none;font-size:12px;box-shadow:0 2px 0 var(--ink)}.glinks a:hover{background:#fff3c9}
 :root{--ink:#4a2f22;--paper:#fff8ee;--cream:#f6e9d8;--gold:#f2b632;--blue:#5f9be8;--red:#e0604f;--green:#5fb86a;--pink:#ef8fb6;--shadow:0 3px 0 #4a2f22}
 *{box-sizing:border-box}
@@ -266,6 +267,7 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <button data-tab="adv">🗺️ Aventures</button>
     <button data-tab="rank">🌐 En ligne</button>
     <button data-tab="msg" id="msgBtn">💬 Messages<span class="nbadge" id="msgBadge" hidden></span></button>
+    <button id="gamesBtn" data-act="gamesM" title="Nos autres jeux Pokémon et Discord">🎮 Jeux</button>
     <button id="saveBtn" data-act="saveNow" title="Sauvegarder maintenant">💾</button>
     <button data-tab="profile" id="cloudBtn">👤 Profil</button>
     <button data-tab="settings" title="Réglages">⚙</button>
@@ -299,7 +301,7 @@ html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
    POKETABS EGGS COLLECTOR  (V00.01.00)
    Réglages rapides : objet T ci-dessous (durées en secondes, chances en 0..1)
    ===================================================================== */
-const VERSION='V01.06.02';
+const VERSION='V01.06.04';
 const T={
   breed:45,        // durée de base d'une ponte (s)
   hatch:75,        // durée de base d'éclosion (s), modulée par l'espèce (stats totales et rareté)
@@ -2278,6 +2280,7 @@ const ACT={
   optJingles:()=>{OPT.jingles=!OPT.jingles;saveOpt();renderSettings()},
   optShow:(t)=>{OPT.show=+t.dataset.v;saveOpt();renderSettings()},
   optSpeed:(t)=>{OPT.speed=+t.dataset.v;OPT.mspd=+t.dataset.v;saveOpt();renderSettings()},
+  gamesM:()=>openModal(`<h2>🎮 Nos jeux Pokémon</h2><p class="muted">Passe d'un jeu à l'autre : ta partie de PokeTabs reste sauvegardée.</p>${GAMES.map(g=>`<div style="display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:8px 10px;margin:6px 0"><span style="font-size:30px">${g[0]}</span><b style="flex:1">${g[1]}${g[3]==='poketabs'?' <span class="muted">(ici)</span>':''}</b>${g[3]==='poketabs'?'':`<a class="btnlink" href="${g[2]}" target="_blank" rel="noopener">▶ Jouer</a>`}${ITCH[g[3]]?` <a class="btnlink" href="${ITCH[g[3]]}" target="_blank" rel="noopener">itch.io</a>`:''}</div>`).join('')}<div class="glinks"><a href="${DISCORD_URL}" target="_blank" rel="noopener">💬 Discord Mister BN's Games</a><a href="${GH_URL}" target="_blank" rel="noopener">🐙 GitHub</a><a href="https://itch.io/profile/le-bn" target="_blank" rel="noopener">⭐ Tous nos jeux sur itch.io</a></div>`),
   saveNow:async()=>{if(SV.paused){toast('Ce jeu est en pause : il est ouvert ailleurs.');return}if(SV.conf){showConflict(SV.conf);return}saveGame();bkAdd(saveJson(),'manuelle');if(CLOUD.user){await cloudPush(true);toast(CLOUD.err?'⚠️ Sauvé sur cet appareil, mais pas en ligne : '+CLOUD.err:'💾 Partie sauvegardée sur cet appareil et en ligne ✅')}else toast('💾 Partie sauvegardée sur cet appareil. Connecte-toi avec Google pour la sauvegarder aussi en ligne.')},
   confLocal:async()=>{const D=SV.conf;if(!D)return;bkAdd(D.data,'version en ligne écartée');SAVE.srev=D.rev||0;SAVE.ch=true;SV.force=D.rev===undefined;SV.conf=null;closeModal();await cloudPush(true);toast('📱 Partie de cet appareil gardée et envoyée en ligne.')},
   confRemote:()=>{const D=SV.conf;if(D)takeRemote(D)},
@@ -2429,13 +2432,13 @@ function i18c(t){return OPT.lang==='en'&&EN[t]||t}
 const LG=()=>OPT.lang==='en'?'en':'fr';const tr2=(fr,en)=>LG()==='en'?en:fr;
 const HOME={on:false,want:false};
 function homeShow(){HOME.on=true;let h=$('home');if(!h){h=document.createElement('div');h.id='home';document.body.appendChild(h)}h.hidden=false;homeRender()}
-const GAMES=[['🥚','PokeTabs Eggs Collector','https://misterlebn.github.io/poketabs-eggs-collector/','poketabs'],['🧬','Everything is Métamorph','https://misterlebn.github.io/everything-is-metamorph/','metamorph']];
+const GAMES=[['🥚','PokeTabs Eggs Collector','https://misterlebn.github.io/poketabs-eggs-collector/','poketabs'],['🧬','Everything is Métamorph','https://misterlebn.github.io/everything-is-metamorph/','metamorph'],['🏭','Pokéball Clickers','https://misterlebn.github.io/pokeball-clickers/','pokeball']];
 /* pages itch.io : coller l'adresse de chaque page quand elle est en ligne (avis, j'aime, abonnement) */
 const ITCH={poketabs:'https://le-bn.itch.io/pokmon-tabsmon-eggs',metamorph:'https://le-bn.itch.io/everything-is-metamorph'};
-const GH_URL='https://github.com/misterlebn';
+const GH_URL='https://github.com/misterlebn',DISCORD_URL='https://discord.gg/V9TYeA4MC';
 const isApp=()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true}catch(e){return false}};
 const linkA=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
-function gamesHTML(){return `<div class="glinks">${GAMES.filter(g=>g[3]!=='poketabs').map(g=>linkA(g[2],g[0]+' '+g[1])).join('')}${linkA(GH_URL,'🐙 GitHub')}${Object.entries(ITCH).filter(([k,u])=>u).map(([k,u])=>linkA(u,'⭐ itch.io : '+GAMES.find(g=>g[3]===k)[1])).join('')}</div>${ITCH.poketabs?`<p class="muted small" style="margin:6px 0 0">${tr2('Le jeu te plaît ? Laisse un avis et abonne-toi sur itch.io pour suivre les nouveautés.','Enjoying the game? Leave a review and follow on itch.io for updates.')}</p>`:''}`}
+function gamesHTML(){return `<div class="glinks">${GAMES.filter(g=>g[3]!=='poketabs').map(g=>linkA(g[2],g[0]+' '+g[1])).join('')}${linkA(DISCORD_URL,'💬 Discord')}${linkA(GH_URL,'🐙 GitHub')}${Object.entries(ITCH).filter(([k,u])=>u).map(([k,u])=>linkA(u,'⭐ itch.io : '+GAMES.find(g=>g[3]===k)[1])).join('')}</div>${ITCH.poketabs?`<p class="muted small" style="margin:6px 0 0">${tr2('Le jeu te plaît ? Laisse un avis et abonne-toi sur itch.io pour suivre les nouveautés.','Enjoying the game? Leave a review and follow on itch.io for updates.')}</p>`:''}`}
 function homeRender(){const h=$('home');if(!h||!HOME.on)return;const ok=cloudReady(),u=CLOUD.user;
   h.innerHTML=`<div class="hbox"><img src="assets/logo.svg" alt="" class="hlogo"><h1>POKETABS<span>EGGS COLLECTOR</span></h1>
    <p class="muted">${tr2('Élève, fais éclore et entraîne tes Pokémon, puis lance-les au combat.','Breed, hatch and train your Pokémon, then send them into battle.')}</p>
@@ -2598,6 +2601,8 @@ setTimeout(()=>infoScan(document.body),0);
    MESSAGES : courrier (nouveautés + avis), chat monde, messages privés (Firestore : chat, dm, feedback)
    ===================================================================== */
 const PATCH=[
+ ['V01.06.04','🎮 Bouton Jeux en haut : nos autres jeux Pokémon, Discord, GitHub et itch.io.'],
+ ['V01.06.03','🎮 Lien vers Pokéball Clickers, notre jeu d\'usine de Poké Balls (accueil et Réglages).'],
  ['V01.06','🏷️ Rareté des Pokémon et des œufs dans la fiche et le Pokédex. 🗑️ Relâcher ou vendre une sélection : la liste complète défile et on peut retirer un Pokémon ou un œuf d\'un clic. 🔄 Messages et onglet En ligne actualisés automatiquement. Stari et Staross marchent à nouveau sur terre.'],
  ['V01.05.01','🏟️ Arène de l\'expert Feu : bassin de lave. Arène de l\'expert Vol : gouffres au milieu, avec un passage central pour les Pokémon qui ne volent pas.'],
  ['V01.05','🔥 Encens Chauffant (Boutique) : divise par 2 le temps des œufs d\'un incubateur, sauf les légendaires. 🌊 Rivières horizontales (en haut, en bas ou au milieu avec des ponts) et bassins dans les arènes. 🐟 Les Pokémon marins (Magicarpe, Lokhlass, Wailord…) se posent et se déplacent seulement dans l\'eau. ☀️ Lumières et ombres en combat (réglable dans les Réglages).'],
